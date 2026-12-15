@@ -18,7 +18,7 @@ spec:
       hostNetwork: true
       containers:
         - name: timemachine
-          image: mbentley/timemachine:smb@sha256:806f03cdcae99ae7b4f69a0d303cee036c61876c9dfca3b2dc23b9a1e504fde5
+          image: mbentley/timemachine:smb@sha256:4eced015668dc85b4f512b52b294aeee627182046f97cfe4ebfde07c0e0cac0e
           imagePullPolicy: Always
           ports:
             - containerPort: 137
