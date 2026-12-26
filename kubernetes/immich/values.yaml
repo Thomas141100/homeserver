@@ -15,17 +15,17 @@ controllers:
           REDIS_HOSTNAME: '{{ printf "%s-valkey" .Release.Name }}'
           IMMICH_MACHINE_LEARNING_URL: '{{ printf "http://%s-machine-learning:3003" .Release.Name }}'
           # Add the env vars to connect to your database here.
-          DB_HOSTNAME: "pgvectors-immich-rw"
+          DB_HOSTNAME: "vchord-immich-rw"
           DB_DATABASE_NAME: "immich"
           DB_USERNAME:
             valueFrom:
               secretKeyRef:
-                name: pgvectors-immich-secrets
+                name: vchord-immich-secrets
                 key: username
           DB_PASSWORD:
             valueFrom:
               secretKeyRef:
-                name: pgvectors-immich-secrets
+                name: vchord-immich-secrets
                 key: password
 
 immich:
