@@ -19,18 +19,18 @@ spec:
           image: prodrigestivill/postgres-backup-local:latest@sha256:c140bd9b060456e865e432e482707f74d9df2ef660465538640bc3a7a00f0cb3
           env:
             - name: POSTGRES_HOST
-              value: pgvectors-immich-rw
+              value: vchord-immich-app
             - name: POSTGRES_DB
               value: immich
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
-                  name: pgvectors-immich-secrets
+                  name: vchord-immich-secrets
                   key: username
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: pgvectors-immich-secrets
+                  name: vchord-immich-secrets
                   key: password
             - name: SCHEDULE
               value: "@daily"
