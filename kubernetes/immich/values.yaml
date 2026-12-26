@@ -13,7 +13,7 @@ controllers:
         env:
           CPU_CORES: "6"
           REDIS_HOSTNAME: '{{ printf "%s-valkey" .Release.Name }}'
-          IMMICH_MACHINE_LEARNING_URL: '{{ printf "http://%s-machine-learning:3003" .Release.Name }}'
+          IMMICH_CONFIG_MACHINE_LEARNING_URLS: '{{ printf "http://%s-machine-learning:3003" .Release.Name }}'
           # Add the env vars to connect to your database here.
           DB_HOSTNAME: "vchord-immich-rw"
           DB_DATABASE_NAME: "immich"
