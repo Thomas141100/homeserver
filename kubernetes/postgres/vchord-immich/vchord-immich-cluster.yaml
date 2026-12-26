@@ -1,0 +1,47 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: vchord-immich
+  namespace: immich
+spec:
+  instances: 1
+
+  storage:
+    size: 1Gi
+
+  # "standard" operand image already ships pgvector, which vchord depends on
+  imageName: ghcr.io/cloudnative-pg/postgresql:19-standard-trixie
+
+  postgresql:
+    shared_preload_libraries:
+      - vchord
+    # Image volume extension, see: https://github.com/pgsty/vchord#cloudnativepg
+    extensions:
+      - name: vchord
+        image:
+          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19
+
+  enableSuperuserAccess: true
+  superuserSecret:
+    name: vchord-immich-secrets
+
+  bootstrap:
+    initdb:
+      database: immich
+      owner: immich
+      import:
+        type: microservice
+        databases:
+          - immich
+        source:
+          externalCluster: pgvectors-immich
+
+  externalClusters:
+    - name: pgvectors-immich
+      connectionParameters:
+        host: pgvectors-immich-rw.immich.svc
+        user: postgres
+        dbname: immich
+      password:
+        name: pgvectors-immich-secrets
+        key: password

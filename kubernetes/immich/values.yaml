@@ -9,7 +9,7 @@ controllers:
     containers:
       main:
         image:
-          tag: v3.4.3
+          tag: v4.0.1
         env:
           CPU_CORES: "6"
           REDIS_HOSTNAME: '{{ printf "%s-valkey" .Release.Name }}'
